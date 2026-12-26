@@ -4,6 +4,7 @@ from ideal_fit.database import DatabaseManager
 from ideal_fit.datasets import IdealFunctions, TestData, TrainingData
 from ideal_fit.selector import select_ideal_functions
 from ideal_fit.mapper import map_test_points
+from ideal_fit.plots import plot_results
 
 # Each class reads its own file and checks the columns
 train = TrainingData("data/train.csv")
@@ -31,4 +32,7 @@ for train_col, (ideal_col, max_dev) in selection.items():
 # Map the test points and store the result as the third table
 mapping = map_test_points(test.data, ideal.data, selection)
 db.save_table(mapping, "test_mapping")
-print("mapped test points:", len(mapping))    
+print("mapped test points:", len(mapping)) 
+
+# Draw all results to results.html
+plot_results(train.data, ideal.data, selection, mapping)
